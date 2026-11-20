@@ -184,7 +184,9 @@ function Simulator() {
               <p className="font-serif text-lg">Book your consult</p>
               <Button variant="ghost" autoFocus aria-label="Close booking panel" onClick={() => setConsultOpen(false)}>Close <X /></Button>
             </div>
-            <iframe src="https://calendly.com/jetsettravelco" title="Book a consultation with Jet Set Travel Co." className="w-full flex-1 border-0" />
+            
+<div className="relative flex-1"><p className="absolute inset-x-0 top-10 px-6 text-center text-sm text-muted-foreground">Loading Joey's calendar…</p><iframe src="https://calendly.com/jetsettravelco/honeymoon-review" title="Book a consultation with Jet Set Travel Co." className="relative size-full border-0" /></div>
+<a href="https://calendly.com/jetsettravelco/honeymoon-review" target="_blank" rel="noopener noreferrer" className="block border-t border-border bg-secondary px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-sm font-semibold underline-offset-4 hover:underline">Calendar not showing? Open it in a new tab</a>
           </div>
         </div>
       )}
