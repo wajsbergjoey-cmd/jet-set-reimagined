@@ -1,6 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
-import { trackEvent } from "@/lib/analytics";
+import { useConsultTracking } from "@/lib/analytics";
 
 /**
  * Accessible Calendly booking side panel. Full-screen on phones,
@@ -10,22 +10,15 @@ export function ConsultPanel({ open, onClose }: { open: boolean; onClose: () => 
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  useConsultTracking(open);
   useEffect(() => {
     if (!open) return;
-    trackEvent("consult_panel_open", { page: window.location.pathname });
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin.includes("calendly.com") && e.data?.event === "calendly.event_scheduled") {
-        trackEvent("consult_booked", { page: window.location.pathname });
-      }
-    };
-    window.addEventListener("message", onMessage);
     const trigger = document.activeElement as HTMLElement | null;
     closeButtonRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("message", onMessage);
       trigger?.focus();
     };
   }, [open]);

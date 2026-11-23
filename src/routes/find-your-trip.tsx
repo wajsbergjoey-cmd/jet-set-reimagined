@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useConsultTracking } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,7 @@ function MoodBoard() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [consultOpen, setConsultOpen] = useState(false);
+  useConsultTracking(consultOpen);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [formError, setFormError] = useState("");
   const send = useServerFn(sendMoodBoard);

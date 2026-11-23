@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useConsultTracking } from "@/lib/analytics";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, BedDouble, Menu, Plane, Sailboat, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -69,6 +70,7 @@ const reviews = [
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [consultOpen, setConsultOpen] = useState(false);
+  useConsultTracking(consultOpen);
   const [lightbox, setLightbox] = useState<{ photos: LightboxPhoto[]; index: number } | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

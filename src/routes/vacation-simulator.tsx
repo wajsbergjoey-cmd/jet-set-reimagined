@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useConsultTracking } from "@/lib/analytics";
 import { useMemo, useState } from "react";
 import { ArrowLeft, CloudRain, Clock, RotateCcw, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 function Simulator() {
   const [scenario, setScenario] = useState<Scenario>(SAMPLE);
   const [consultOpen, setConsultOpen] = useState(false);
+  useConsultTracking(consultOpen);
   const set = <K extends keyof Scenario>(k: K, v: Scenario[K]) => setScenario((s) => ({ ...s, [k]: v }));
 
   const days = useMemo(() => buildItinerary(scenario), [scenario]);

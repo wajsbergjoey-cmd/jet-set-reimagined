@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 // Google Analytics (GA4) browser tracking, initialized from the Measurement ID
 // synced by the Google Analytics connector. Safe to call more than once.
 
@@ -53,4 +54,19 @@ export function trackPageView(path: string) {
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
   if (typeof window === "undefined" || !window.gtag) return;
   window.gtag("event", name, params);
+}
+
+/** Counts booking-panel opens and completed Calendly bookings while the panel is open. */
+export function useConsultTracking(open: boolean) {
+  useEffect(() => {
+    if (!open) return;
+    trackEvent("consult_panel_open", { page: window.location.pathname });
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin.includes("calendly.com") && e.data?.event === "calendly.event_scheduled") {
+        trackEvent("consult_booked", { page: window.location.pathname });
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [open]);
 }
