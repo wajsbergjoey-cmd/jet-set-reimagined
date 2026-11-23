@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export type LightboxPhoto = { src: string; alt: string; name: string; region: string };
 
@@ -21,6 +22,7 @@ export function PhotoLightbox({
 
   useEffect(() => {
     if (!open) return;
+    trackEvent("gallery_open", { page: window.location.pathname });
     const trigger = document.activeElement as HTMLElement | null;
     closeButtonRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
