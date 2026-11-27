@@ -43,7 +43,7 @@ function MilestoneTrips() {
         },
       ]}
       closingTitle="What's the occasion?"
-      closingCopy="One short call and I'll take it from there: destination ideas, vetted hotels, and a plan the whole group can say yes to. No planning fees, from the first call to your return home."
+      closingCopy="One short call and I'll take it from there: destination ideas, vetted hotels, and a plan the whole group can say yes to. Your vacation planning and booking come without a planning fee. I'll help you find the right destinations, hotels, and experiences, and coordinate the details along the way."
     />
   );
 }

@@ -43,7 +43,7 @@ function CouplesGetaways() {
         },
       ]}
       closingTitle="Tell me what you're celebrating."
-      closingCopy="A short call is all it takes. I'll listen, then come back with real options: hotels I've vetted, routes that make sense, and perks included. No planning fees, from the first call to your return home."
+      closingCopy="A short call is all it takes. I'll listen, then come back with real options: hotels I've vetted, routes that make sense, and perks included. Your vacation planning and booking come without a planning fee. I'll help you find the right destinations, hotels, and experiences, and coordinate the details along the way."
     />
   );
 }

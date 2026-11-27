@@ -43,7 +43,7 @@ function FirstBigTrip() {
         },
       ]}
       closingTitle="Bring me your maybe-list."
-      closingCopy="Even if it's just 'somewhere warm in March, around this budget', that's enough to start. I'll reply personally, usually within 24 hours, with ideas worth considering. No planning fees, from the first call to your return home."
+      closingCopy="Even if it's just 'somewhere warm in March, around this budget', that's enough to start. I'll reply personally, usually within 24 hours, with ideas worth considering. Your vacation planning and booking come without a planning fee. I'll help you find the right destinations, hotels, and experiences, and coordinate the details along the way."
     />
   );
 }

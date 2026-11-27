@@ -19,7 +19,7 @@ export const Route = createFileRoute("/find-your-trip")({
   head: () => ({
     meta: [
       { title: "Build Your Dream Trip Mood Board | Jet Set Travel Co." },
-      { name: "description", content: "Tap the photos that feel like you and build a dream-trip mood board in seconds, then send it to Joey for a free consultation." },
+      { name: "description", content: "Tap the photos that feel like you and build a dream-trip mood board in seconds, then send it to Joey to start planning." },
       { property: "og:title", content: "Build Your Dream Trip Mood Board | Jet Set Travel Co." },
       { property: "og:description", content: "Tap the photos that feel like you and build a dream-trip mood board in seconds." },
       { property: "og:type", content: "website" },
@@ -166,7 +166,7 @@ function MoodBoard() {
               <h1 className="mt-4 text-4xl sm:text-5xl">Your trip, in pictures.</h1>
               <p className="mt-4 font-serif text-2xl italic text-accent">{suggestion(picks)}</p>
               <div className="mt-8 border border-primary/20 bg-card p-6 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Free personal travel planning</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">No planning fees</p>
                 <h2 className="mt-3 text-2xl">Send your board to Joey</h2>
                 <p className="mt-2 text-sm text-muted-foreground">Joey sees your picks before you ever talk, so your call jumps straight to the good part.</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -189,7 +189,7 @@ function MoodBoard() {
                 </div>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Button size="lg" className="rounded-sm" disabled={status === "sending" || status === "sent"} onClick={submit}>{status === "sending" ? "Sending…" : status === "sent" ? <><Check /> Sent to Joey</> : "1. Email my board to Joey"}</Button>
-                  <Button size="lg" variant="outline" className="h-auto min-h-11 whitespace-normal rounded-sm px-5 py-3 text-xs font-semibold tracking-wide" onClick={() => setConsultOpen(true)}>SCHEDULE YOUR COMPLIMENTARY CONSULTATION <ArrowRight /></Button>
+                  <Button size="lg" variant="outline" className="h-auto min-h-11 whitespace-normal rounded-sm px-5 py-3 text-xs font-semibold tracking-wide" onClick={() => setConsultOpen(true)}>START PLANNING <ArrowRight /></Button>
                 </div>
                 {formError && <p role="alert" className="mt-3 text-sm text-destructive">{formError}</p>}
                 {status === "sent" && <p role="status" className="mt-3 text-sm text-accent">Thank you, {firstName}! Joey has your board and will be in touch soon.</p>}

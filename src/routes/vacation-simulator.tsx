@@ -165,7 +165,7 @@ function Simulator() {
           <div className="mt-10 border border-primary/20 bg-card p-6 sm:p-8">
             <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-accent"><Sparkles className="size-4" /> Like where this is going?</p>
             <h3 className="mt-3 text-3xl">Turn the preview into a real trip.</h3>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-foreground/70">Book a free call and walk Joey through what you built here. He'll check real hotels, prices and perks for your dates. Hotel, cruise, and vacation planning and booking are free.</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-foreground/70">Schedule a call and walk Joey through what you built here. He'll check real hotels, prices and perks for your dates. Your vacation planning and booking come without a planning fee. I'll help you find the right destinations, hotels, and experiences, and coordinate the details along the way.</p>
             <Button size="lg" className="mt-6 rounded-sm" onClick={() => setConsultOpen(true)}>Ask Joey to review</Button>
             <p className="mt-3 text-xs text-muted-foreground">This sample isn't saved or sent anywhere. Bring your ideas to the call.</p>
           </div>
