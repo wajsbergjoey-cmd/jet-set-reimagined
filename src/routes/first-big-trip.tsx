@@ -43,7 +43,7 @@ function FirstBigTrip() {
         },
       ]}
       closingTitle="Bring me your maybe-list."
-      closingCopy="Even if it's just 'somewhere warm in March, around this budget', that's enough to start. I'll reply personally, usually within 24 hours, with ideas worth considering. Hotel, cruise, and vacation planning and booking are free. Flight booking carries a separate processing fee, explained on the call."
+      closingCopy="Even if it's just 'somewhere warm in March, around this budget', that's enough to start. I'll reply personally, usually within 24 hours, with ideas worth considering. Hotel, cruise, and vacation planning and booking are free."
     />
   );
 }

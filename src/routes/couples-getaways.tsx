@@ -43,7 +43,7 @@ function CouplesGetaways() {
         },
       ]}
       closingTitle="Tell me what you're celebrating."
-      closingCopy="A short call is all it takes. I'll listen, then come back with real options: hotels I've vetted, routes that make sense, and perks included. Hotel, cruise, and vacation planning and booking are free. Flight booking carries a separate processing fee, explained on the call."
+      closingCopy="A short call is all it takes. I'll listen, then come back with real options: hotels I've vetted, routes that make sense, and perks included. Hotel, cruise, and vacation planning and booking are free."
     />
   );
 }

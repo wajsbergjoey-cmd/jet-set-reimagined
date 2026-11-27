@@ -2,7 +2,8 @@
 
 - [x] Clarify ideal clients, improve the personal About section with a real-photo space, expand verified FAQs, and add mobile consultation shortcuts
 - [x] Verify separate consultation-intent and completed-booking events without counting clicks as appointments
-- [ ] Add a compensation explanation to the FAQ (waiting for Joey to confirm how he is compensated)
+- [x] Remove all flight-booking processing fee wording from the website (hero pill, FAQ, contact section, shared occasion component, three occasion pages, simulator) per Joey 2026-11-27; the fee is explained on the call only
+- [ ] Compensation explanation in the FAQ — dropped: Joey skipped the question 2026-11-27, so no wording was added; revisit only if he brings it up
 - [ ] Replace the About monogram with Joey's genuine professional photo — held off by Joey 2026-11-27; the "JW" monogram stays until he chooses to share a photo
 - [x] Apply the boutique luxury consultation brief: new hero copy, specialties, advisor value, three-step process, About section, consistent consultation CTAs, and updated search metadata
 - [x] Verify desktop/mobile booking, navigation, existing tools, and page presentation

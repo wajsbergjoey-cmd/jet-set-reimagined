@@ -85,7 +85,7 @@ export function OccasionPage({
             <p className="mt-5 max-w-xl text-base leading-7 text-foreground/70">{closingCopy}</p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-sm border border-accent/60 bg-accent/15 px-4 py-2.5 text-sm font-semibold tracking-wide">
               <span className="size-1.5 shrink-0 rounded-full bg-accent" />
-              Free planning and booking for hotels, cruises, and vacations. Flight booking carries a separate processing fee, explained on your call.
+              Free planning and booking for hotels, cruises, and vacations.
             </p>
           </div>
           <div className="border border-primary/20 bg-background p-7 sm:p-10">
