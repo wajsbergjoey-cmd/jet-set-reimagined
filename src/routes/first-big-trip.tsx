@@ -6,9 +6,9 @@ export const Route = createFileRoute("/first-big-trip")({
   head: () => ({
     meta: [
       { title: "Planning Your First Big Trip? | Jet Set Travel Co." },
-      { name: "description", content: "Overwhelmed by options for your first big trip? A personal travel advisor narrows it down, handles the booking, and answers within 24 hours. Free personal planning." },
+      { name: "description", content: "Overwhelmed by options for your first big trip? A personal travel advisor narrows it down, handles the booking, and answers within 24 hours. No planning fees." },
       { property: "og:title", content: "Planning Your First Big Trip? | Jet Set Travel Co." },
-      { property: "og:description", content: "Overwhelmed by options? A personal travel advisor narrows it down and handles the booking, with free personal planning." },
+      { property: "og:description", content: "Overwhelmed by options? A personal travel advisor narrows it down and handles the booking, with no planning fees." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -43,7 +43,7 @@ function FirstBigTrip() {
         },
       ]}
       closingTitle="Bring me your maybe-list."
-      closingCopy="Even if it's just 'somewhere warm in March, around this budget', that's enough to start. I'll reply personally, usually within 24 hours, with ideas worth considering. Hotel, cruise, and vacation planning and booking are free."
+      closingCopy="Even if it's just 'somewhere warm in March, around this budget', that's enough to start. I'll reply personally, usually within 24 hours, with ideas worth considering. No planning fees, from the first call to your return home."
     />
   );
 }

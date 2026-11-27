@@ -6,9 +6,9 @@ export const Route = createFileRoute("/milestone-trips")({
   head: () => ({
     meta: [
       { title: "Milestone Trips: Birthdays, Graduations & Reunions | Jet Set Travel Co." },
-      { name: "description", content: "30th birthdays, graduations, retirements, and family reunions planned personally by a travel advisor. Free personal travel planning, start to finish." },
+      { name: "description", content: "30th birthdays, graduations, retirements, and family reunions planned personally by a travel advisor. Personalized vacation planning with no planning fees." },
       { property: "og:title", content: "Milestone Trips: Birthdays, Graduations & Reunions | Jet Set Travel Co." },
-      { property: "og:description", content: "Big birthdays, graduations, retirements, and reunions planned personally. Free personal travel planning, start to finish." },
+      { property: "og:description", content: "Big birthdays, graduations, retirements, and reunions planned personally. Personalized vacation planning with no planning fees." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -43,7 +43,7 @@ function MilestoneTrips() {
         },
       ]}
       closingTitle="What's the occasion?"
-      closingCopy="One short call and I'll take it from there: destination ideas, vetted hotels, and a plan the whole group can say yes to. Hotel, cruise, and vacation planning and booking are free."
+      closingCopy="One short call and I'll take it from there: destination ideas, vetted hotels, and a plan the whole group can say yes to. No planning fees, from the first call to your return home."
     />
   );
 }

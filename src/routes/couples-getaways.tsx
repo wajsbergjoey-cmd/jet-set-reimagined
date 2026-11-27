@@ -6,9 +6,9 @@ export const Route = createFileRoute("/couples-getaways")({
   head: () => ({
     meta: [
       { title: "Couples Getaways & Anniversary Trips | Jet Set Travel Co." },
-      { name: "description", content: "Anniversary trips, proposals, and romantic getaways planned personally by a travel advisor. Free personal travel planning, start to finish." },
+      { name: "description", content: "Anniversary trips, proposals, and romantic getaways planned personally by a travel advisor. Personalized vacation planning with no planning fees." },
       { property: "og:title", content: "Couples Getaways & Anniversary Trips | Jet Set Travel Co." },
-      { property: "og:description", content: "Anniversary trips, proposals, and romantic getaways planned personally. Free personal travel planning, start to finish." },
+      { property: "og:description", content: "Anniversary trips, proposals, and romantic getaways planned personally. Personalized vacation planning with no planning fees." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -43,7 +43,7 @@ function CouplesGetaways() {
         },
       ]}
       closingTitle="Tell me what you're celebrating."
-      closingCopy="A short call is all it takes. I'll listen, then come back with real options: hotels I've vetted, routes that make sense, and perks included. Hotel, cruise, and vacation planning and booking are free."
+      closingCopy="A short call is all it takes. I'll listen, then come back with real options: hotels I've vetted, routes that make sense, and perks included. No planning fees, from the first call to your return home."
     />
   );
 }

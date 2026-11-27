@@ -9,11 +9,11 @@ export function MobileConsultButton({ onClick, hidden = false }: { onClick: () =
     <Button
       type="button"
       onClick={onClick}
-      aria-label="Schedule a Consultation"
+      aria-label="Start Planning"
       className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 h-11 rounded-full px-4 text-xs shadow-lg sm:hidden"
     >
       <CalendarDays className="size-4" aria-hidden="true" />
-      Schedule a call
+      Start planning
     </Button>
   );
 }

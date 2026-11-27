@@ -24,3 +24,4 @@
 - [ ] Simulator accounts and saved trips (paused by Joey 2026-10-22; Cloud is already on, so this waits on him restarting the simulator)
 - [x] Free Trip Sanity Check section on the homepage: form stores each request and emails Joey (built and verified 2026-10-26; needs a publish to reach jet-settravelco.com)
 - [x] Standout additions: three occasion pages (/couples-getaways, /milestone-trips, /first-big-trip), 24-hour personal reply promise, Maui panel labeled Trip story No. 1, homepage Occasions section, footer links, sitemap updated (built and verified 2026-10-26; needs a publish to go live)
+- [x] Apply Joey's 2026-11-27 brief: no-planning-fee hero and section, five specialties, new How it works steps, new FAQ (flight fee disclosed), Trip Check section removed, Start Planning CTAs, search wording
