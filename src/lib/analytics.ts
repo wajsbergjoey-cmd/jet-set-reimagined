@@ -56,13 +56,26 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
   window.gtag("event", name, params);
 }
 
-/** Counts booking-panel opens and completed Calendly bookings while the panel is open. */
+const CALENDLY_ORIGINS = new Set(["https://calendly.com", "https://www.calendly.com"]);
+
+/** Only Calendly's successful scheduling message counts as a completed booking. */
+export function isCompletedCalendlyBooking(event: { origin: string; data: unknown }) {
+  if (!CALENDLY_ORIGINS.has(event.origin) || typeof event.data !== "object" || event.data === null) return false;
+  return (event.data as { event?: unknown }).event === "calendly.event_scheduled";
+}
+
+/**
+ * consult_panel_open measures calendar-opening intent. consult_booked fires only
+ * after Calendly confirms a completed appointment, at most once per panel open.
+ */
 export function useConsultTracking(open: boolean) {
   useEffect(() => {
     if (!open) return;
     trackEvent("consult_panel_open", { page: window.location.pathname });
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin.includes("calendly.com") && e.data?.event === "calendly.event_scheduled") {
+    let booked = false;
+    const onMessage = (event: MessageEvent) => {
+      if (!booked && isCompletedCalendlyBooking(event)) {
+        booked = true;
         trackEvent("consult_booked", { page: window.location.pathname });
       }
     };

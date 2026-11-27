@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Clarify ideal clients, improve the personal About section with a real-photo space, expand verified FAQs, and add mobile consultation shortcuts
+- [x] Verify separate consultation-intent and completed-booking events without counting clicks as appointments
+- [ ] Add a compensation explanation to the FAQ (waiting for Joey to confirm how he is compensated)
+- [ ] Replace the About monogram with Joey's genuine professional photo if he supplies one
 - [x] Apply the boutique luxury consultation brief: new hero copy, specialties, advisor value, three-step process, About section, consistent consultation CTAs, and updated search metadata
 - [x] Verify desktop/mobile booking, navigation, existing tools, and page presentation
 - [x] Build responsive navigation and hero

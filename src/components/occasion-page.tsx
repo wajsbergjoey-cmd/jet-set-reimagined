@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConsultPanel } from "@/components/consult-panel";
+import { MobileConsultButton } from "@/components/mobile-consult-button";
 
 export interface OccasionSection {
   title: string;
@@ -84,7 +85,7 @@ export function OccasionPage({
             <p className="mt-5 max-w-xl text-base leading-7 text-foreground/70">{closingCopy}</p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-sm border border-accent/60 bg-accent/15 px-4 py-2.5 text-sm font-semibold tracking-wide">
               <span className="size-1.5 shrink-0 rounded-full bg-accent" />
-              Totally free. From the first call until you're back home, you never pay me a thing.
+              Free planning and booking for hotels, cruises, and vacations. Flight booking carries a separate processing fee, explained on your call.
             </p>
           </div>
           <div className="border border-primary/20 bg-background p-7 sm:p-10">
@@ -112,6 +113,7 @@ export function OccasionPage({
         </div>
       </footer>
 
+      <MobileConsultButton onClick={() => setConsultOpen(true)} hidden={consultOpen} />
       <ConsultPanel open={consultOpen} onClose={() => setConsultOpen(false)} />
     </main>
   );

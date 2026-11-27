@@ -166,7 +166,7 @@ function MoodBoard() {
               <h1 className="mt-4 text-4xl sm:text-5xl">Your trip, in pictures.</h1>
               <p className="mt-4 font-serif text-2xl italic text-accent">{suggestion(picks)}</p>
               <div className="mt-8 border border-primary/20 bg-card p-6 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Totally free, start to finish</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Free personal travel planning</p>
                 <h2 className="mt-3 text-2xl">Send your board to Joey</h2>
                 <p className="mt-2 text-sm text-muted-foreground">Joey sees your picks before you ever talk, so your call jumps straight to the good part.</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">

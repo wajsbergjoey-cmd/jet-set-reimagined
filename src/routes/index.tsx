@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { HeroSlideshow, HERO_PHOTOS } from "@/components/hero-slideshow";
 import { PhotoLightbox, type LightboxPhoto } from "@/components/photo-lightbox";
 import { ConsultPanel } from "@/components/consult-panel";
+import { MobileConsultButton } from "@/components/mobile-consult-button";
 import mauiImage from "@/assets/maui.jpg";
 import amalfiImage from "@/assets/amalfi.jpg";
 import cancunImage from "@/assets/cancun.jpg";
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Luxury Travel Advisor & Vacation Planning | Jet Set Travel Co." },
-      { name: "description", content: "Personalized luxury vacation planning for European vacations, luxury escapes, honeymoons, and celebrations. Schedule a complimentary consultation with Jet Set Travel Co." },
+      { name: "description", content: "Luxury travel advisor for personalized getaways, couples' vacations, European travel, honeymoons, and milestone celebrations. Schedule a complimentary consultation." },
       { property: "og:title", content: "Luxury Travel Advisor & Vacation Planning | Jet Set Travel Co." },
-      { property: "og:description", content: "Personalized luxury vacation planning for European vacations, luxury escapes, honeymoons, and celebrations. Schedule a complimentary consultation with Jet Set Travel Co." },
+      { property: "og:description", content: "Luxury travel advisor for personalized getaways, couples' vacations, European travel, honeymoons, and milestone celebrations. Schedule a complimentary consultation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -60,9 +61,9 @@ const tripPhotos: LightboxPhoto[] = destinations.map((destination) => ({
 }));
 
 const specialties = [
-  { Icon: BedDouble, title: "Luxury Escapes", copy: "Beautiful resorts, exceptional hotels, and unforgettable getaways." },
+  { Icon: BedDouble, title: "Luxury Escapes", copy: "Personalized luxury getaways with beautiful resorts, exceptional hotels, and unforgettable experiences." },
   { Icon: MapIcon, title: "European Vacations", copy: "Personalized European itineraries, from iconic cities to hidden gems." },
-  { Icon: Heart, title: "Honeymoons & Celebrations", copy: "Thoughtfully planned trips for honeymoons, anniversaries, and milestone occasions." },
+  { Icon: Heart, title: "Honeymoons & Celebrations", copy: "Thoughtfully planned couples' vacations, honeymoons, anniversaries, and milestone celebrations." },
 ];
 
 const advisorValues = [
@@ -124,10 +125,10 @@ function Index() {
               <Button size="lg" onClick={openConsult} className="h-auto min-h-13 w-full whitespace-normal rounded-sm bg-background px-6 py-3 text-xs font-semibold tracking-wide text-foreground shadow-none hover:bg-background/90 sm:w-auto">{CONSULT_LABEL}</Button>
               <Button asChild size="lg" variant="outline" className="h-13 rounded-sm border-primary-foreground/55 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><Link to="/find-your-trip">Build your dream trip</Link></Button>
             </div>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-sm border border-accent/60 bg-accent/15 px-4 py-2.5 text-sm font-semibold tracking-wide text-secondary"><span className="size-1.5 shrink-0 rounded-full bg-secondary" />Totally free. From the first call until you're back home, you never pay me a thing.</p>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-sm border border-accent/60 bg-accent/15 px-4 py-2.5 text-sm font-semibold tracking-wide text-secondary"><span className="size-1.5 shrink-0 rounded-full bg-secondary" />Free planning and booking for hotels, cruises, and vacations. Flight booking carries a separate processing fee, explained on your call.</p>
 
             <div className="mt-12 grid max-w-2xl grid-cols-3 border-t border-primary-foreground/25 pt-6">
-              {[["Personal", "Planning around you"], ["Direct", "One advisor throughout"], ["Free", "Planning & booking"]].map(([big, small]) => <div key={small}><div className="font-serif text-xl sm:text-2xl">{big}</div><div className="mt-1 pr-3 text-[9px] uppercase leading-4 tracking-[0.14em] text-primary-foreground/70 sm:text-[10px]">{small}</div></div>)}
+              {[["Personal", "Planning around you"], ["Direct", "One advisor throughout"], ["Free", "Travel planning"]].map(([big, small]) => <div key={small}><div className="font-serif text-xl sm:text-2xl">{big}</div><div className="mt-1 pr-3 text-[9px] uppercase leading-4 tracking-[0.14em] text-primary-foreground/70 sm:text-[10px]">{small}</div></div>)}
             </div>
           </div>
           <DepartureBoard className="mt-10 w-full max-w-md shrink-0 lg:mb-1 lg:mt-0 lg:w-[390px] lg:max-w-none" />
@@ -202,7 +203,7 @@ function Index() {
               <h3 className="mt-3 max-w-md text-3xl leading-[1.08] sm:text-4xl">Planning a Maui trip? I know the island.</h3>
             </div>
             <div>
-              <p className="max-w-2xl text-sm leading-7 text-primary-foreground/70">I stayed at the Sheraton in Maui myself. It was relaxing, with service that truly stood out. It's exactly the kind of stay I recommend for honeymooners and getaways. Tell me what your trip should feel like, and I'll match you to the right beach, hotel, and room, with perks like upgrades and resort credit where they're available. Planning and booking are totally free, start to finish.</p>
+              <p className="max-w-2xl text-sm leading-7 text-primary-foreground/70">I stayed at the Sheraton in Maui myself. It was relaxing, with service that truly stood out. It's exactly the kind of stay I recommend for honeymooners and getaways. Tell me what your trip should feel like, and I'll match you to the right beach, hotel, and room, with perks like upgrades and resort credit where they're available. Hotel planning and booking are free, start to finish.</p>
               <Button variant="outline" size="lg" onClick={openConsult} className="mt-6 h-auto min-h-13 whitespace-normal rounded-sm border-primary-foreground/55 bg-transparent px-6 py-3 text-left text-xs font-semibold tracking-wide text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">{CONSULT_LABEL}<ArrowRight /></Button>
             </div>
           </div>
@@ -227,16 +228,25 @@ function Index() {
       </section>
 
       <section id="about" className="scroll-mt-20 px-5 py-24 lg:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+        <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.72fr_1.28fr] md:items-center lg:gap-20">
+          {/* Replace this branded monogram with Joey's genuine professional photo when supplied. */}
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden border border-primary/15 bg-card shadow-md">
+            <div className="absolute inset-5 border border-accent/45" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
+              <span className="grid size-14 place-items-center rounded-full bg-primary text-secondary"><Send className="size-5" /></span>
+              <p className="mt-8 font-serif text-7xl text-accent">JW</p>
+              <p className="mt-5 font-serif text-2xl">Joey Wajsberg</p>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Your personal travel advisor</p>
+            </div>
+            <p className="absolute inset-x-0 bottom-8 text-center font-serif text-xs uppercase tracking-[0.22em] text-accent">Jet Set Travel Co.</p>
+          </div>
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-accent">About Jet Set Travel Co.</p>
-            <h2 className="mt-4 max-w-xl text-4xl leading-[1.08] sm:text-5xl">Travel planning, personally handled.</h2>
+            <h2 className="mt-4 max-w-xl text-4xl leading-[1.08] sm:text-5xl">A personal approach to your next trip.</h2>
+            <p className="mt-6 text-lg leading-8">I'm Joey Wajsberg, the advisor behind Jet Set Travel Co. When you plan with me, you work with me directly. I take time to understand what you're looking forward to, what matters most, and how you want the trip to feel.</p>
+            <p className="mt-5 text-base leading-7 text-muted-foreground">From personalized luxury getaways and couples' vacations to milestone celebrations and European travel, I help you sort through the options and shape a trip around your preferences. You can come to me with a clear destination in mind or simply an idea of the experience you want.</p>
+            <p className="mt-5 text-base leading-7 text-muted-foreground">My role is to make planning feel clear, personal, and enjoyable, with thoughtful recommendations and direct answers to your questions.</p>
             <Button size="lg" onClick={openConsult} className="mt-8 h-auto min-h-13 w-full whitespace-normal rounded-sm px-6 py-3 text-xs font-semibold tracking-wide sm:w-auto">{CONSULT_LABEL}<ArrowRight /></Button>
-          </div>
-          <div className="border-l-2 border-accent pl-6 sm:pl-9">
-            <p className="text-lg leading-8">I'm Joey, the advisor behind Jet Set Travel Co. I help travelers plan luxury escapes, European vacations, honeymoons, and special celebrations with thoughtful, one-to-one attention.</p>
-            <p className="mt-5 text-base leading-7 text-muted-foreground">You'll work directly with me to sort through destinations, hotels, and the details in between. My role is to understand what you want, offer recommendations that fit, and make the planning process feel clear and enjoyable.</p>
-            <p className="mt-7 font-serif text-2xl italic">Joey, your travel advisor</p>
           </div>
         </div>
       </section>
@@ -244,13 +254,13 @@ function Index() {
       <section id="reviews" className="scroll-mt-20 border-y border-border bg-card px-5 py-24 lg:px-10 lg:py-32"><div className="mx-auto max-w-7xl"><p className="text-xs uppercase tracking-[0.2em] text-accent">Client reviews</p><h2 className="mt-3 text-4xl sm:text-5xl">What it’s like to work with Joey.</h2><div className="mt-14 grid gap-px bg-border md:grid-cols-2">{reviews.map(([name, quote]) => <article key={name} className="bg-background p-7 sm:p-10"><div className="text-sm tracking-[0.2em] text-accent" aria-label="Five stars">★★★★★</div><blockquote className="mt-6 text-xl leading-8">“{quote}”</blockquote><p className="mt-7 text-xs font-semibold uppercase tracking-[0.16em]">{name}</p></article>)}</div></div></section>
 
       <section className="border-b border-border bg-card px-5 py-24 lg:px-10"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24"><div><p className="text-xs uppercase tracking-[0.2em] text-accent">Good to know</p><h2 className="mt-3 text-4xl sm:text-5xl">Frequently asked questions</h2></div><Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="cost"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">Does it cost more to book through an advisor?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">No. Working with me is completely free, start to finish. The consultation, the planning, and the booking itself never cost you anything. You pay only for your actual trip, and in many cases you get the same public rate plus added value through preferred partnerships.</AccordionContent></AccordionItem>
-        <AccordionItem value="process"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">How does advisor booking work?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">We start with a short call about your dates, budget, and preferences. I research and present tailored options; once you approve, I handle the reservations and stay available through your return.</AccordionContent></AccordionItem>
-        <AccordionItem value="perks"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">What perks can I receive?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">Depending on the property, benefits may include room upgrades, daily breakfast, resort credits, welcome amenities, and flexible arrival or departure times.</AccordionContent></AccordionItem>
-        <AccordionItem value="transport"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">Can you coordinate flights and cruises too?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">Yes. I can coordinate air, hotels, transfers, and cruises into one seamless trip, including cabin and seat guidance and support if plans shift.</AccordionContent></AccordionItem>
+        <AccordionItem value="consultation"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">How does the complimentary consultation work?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">Choose a time in my Calendly calendar for a complimentary 30-minute call. We'll discuss your destination ideas, preferences, budget, and travel goals. After the call, I'll explain the planning next steps and how I can help.</AccordionContent></AccordionItem>
+        <AccordionItem value="cost"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">Do clients pay planning fees?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">My consultation and travel planning are free. Hotels, cruises, and vacation bookings do not carry a separate planning fee. You pay for the travel itself. If you ask me to book flights, a separate processing fee applies, which I explain on the call before you decide.</AccordionContent></AccordionItem>
+        <AccordionItem value="services"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">What travel services can you help with?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">I can assist with hotels and resorts, cruises, flights, transfers, and personalized vacation itineraries. That includes comparing destinations and accommodations, coordinating booking details, and answering questions during the planning process. Available options and any supplier benefits depend on the trip and provider.</AccordionContent></AccordionItem>
+        <AccordionItem value="perks"><AccordionTrigger className="py-6 text-base no-underline hover:no-underline">What perks can I receive?</AccordionTrigger><AccordionContent className="max-w-2xl pb-6 leading-6 text-muted-foreground">Depending on the property, benefits may include room upgrades, daily breakfast, resort credits, welcome amenities, and flexible arrival or departure times. These benefits are not guaranteed for every booking.</AccordionContent></AccordionItem>
       </Accordion></div></section>
 
-      <section id="contact" className="scroll-mt-20 bg-secondary px-5 py-24 lg:px-10 lg:py-28"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center"><div><p className="text-xs uppercase tracking-[0.2em]">Let’s plan something</p><h2 className="mt-4 max-w-2xl text-5xl leading-[1.05] sm:text-6xl">Your next extraordinary trip starts with a conversation.</h2><p className="mt-6 max-w-xl text-base leading-7 text-foreground/70">Everything is free, not just the first call. The planning and the booking are included too, so you never pay me anything from start to finish.</p><p className="mt-5 max-w-xl text-sm font-semibold text-foreground/85">And you won't wait on me. I reply to every message personally, usually within 24 hours.</p></div><div className="border border-primary/20 bg-background p-7 sm:p-10"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Complimentary consultation</p><h3 className="mt-4 text-3xl">Choose a time that works for you.</h3><p className="mt-4 text-sm leading-6 text-muted-foreground">Use my calendar to schedule your call directly. We'll talk through your destination, preferences, budget, and travel goals.</p><Button size="lg" onClick={openConsult} className="mt-8 h-auto min-h-13 w-full whitespace-normal rounded-sm px-5 py-3 text-xs font-semibold tracking-wide">{CONSULT_LABEL}<ArrowRight /></Button><p className="mt-4 text-center text-[11px] text-muted-foreground">Private, personal, and no spam, ever.</p></div></div></section>
+      <section id="contact" className="scroll-mt-20 bg-secondary px-5 py-24 lg:px-10 lg:py-28"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center"><div><p className="text-xs uppercase tracking-[0.2em]">Let’s plan something</p><h2 className="mt-4 max-w-2xl text-5xl leading-[1.05] sm:text-6xl">Your next extraordinary trip starts with a conversation.</h2><p className="mt-6 max-w-xl text-base leading-7 text-foreground/70">Your consultation and travel planning are free. Hotels, cruises, and vacation bookings carry no separate planning fee. Flight booking has a separate processing fee, which I explain on the call. You pay for your actual travel.</p><p className="mt-5 max-w-xl text-sm font-semibold text-foreground/85">And you won't wait on me. I reply to every message personally, usually within 24 hours.</p></div><div className="border border-primary/20 bg-background p-7 sm:p-10"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Complimentary consultation</p><h3 className="mt-4 text-3xl">Choose a time that works for you.</h3><p className="mt-4 text-sm leading-6 text-muted-foreground">Use my calendar to schedule your call directly. We'll talk through your destination, preferences, budget, and travel goals.</p><Button size="lg" onClick={openConsult} className="mt-8 h-auto min-h-13 w-full whitespace-normal rounded-sm px-5 py-3 text-xs font-semibold tracking-wide">{CONSULT_LABEL}<ArrowRight /></Button><p className="mt-4 text-center text-[11px] text-muted-foreground">Private, personal, and no spam, ever.</p></div></div></section>
 
       <footer className="bg-primary px-5 py-14 text-primary-foreground lg:px-10"><div className="mx-auto max-w-7xl"><div className="flex flex-col justify-between gap-10 sm:flex-row"><div><div className="font-serif text-2xl uppercase tracking-[0.16em]">Jet Set<span className="block font-sans text-[9px] tracking-[0.34em] text-secondary">Travel Co.</span></div><p className="mt-5 max-w-xs text-sm leading-6 text-primary-foreground/60">Luxury escapes, European vacations, and celebrations, thoughtfully planned.</p><p className="mt-3 text-xs text-primary-foreground/55">Independent travel advisor of Fora Travel</p></div><div className="flex flex-col gap-3 text-sm"><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary">Trips by occasion</p><Link to="/couples-getaways" className="hover:text-secondary">Couples & getaways</Link><Link to="/milestone-trips" className="hover:text-secondary">Milestone trips</Link><Link to="/first-big-trip" className="hover:text-secondary">Your first big trip</Link></div><div className="flex flex-col gap-3 text-sm"><a href="mailto:jetsettravelco1@gmail.com" className="hover:text-secondary">jetsettravelco1@gmail.com</a><a href="https://www.instagram.com/jetsettravelco_/" target="_blank" rel="noreferrer" className="hover:text-secondary">Instagram @jetsettravelco_</a></div></div></div></footer>
       <PhotoLightbox
@@ -259,6 +269,7 @@ function Index() {
         onClose={() => setLightbox(null)}
         onNavigate={(i) => setLightbox((current) => (current ? { ...current, index: i } : current))}
       />
+      <MobileConsultButton onClick={openConsult} hidden={menuOpen || consultOpen} />
       <ConsultPanel open={consultOpen} onClose={() => setConsultOpen(false)} />
     </main>
   );
