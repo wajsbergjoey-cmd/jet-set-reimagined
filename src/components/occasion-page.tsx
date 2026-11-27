@@ -18,7 +18,6 @@ interface OccasionPageProps {
   sections: OccasionSection[];
   closingTitle: string;
   closingCopy: string;
-  ctaLabel: string;
 }
 
 /**
@@ -34,7 +33,6 @@ export function OccasionPage({
   sections,
   closingTitle,
   closingCopy,
-  ctaLabel,
 }: OccasionPageProps) {
   const [consultOpen, setConsultOpen] = useState(false);
 
@@ -51,7 +49,7 @@ export function OccasionPage({
               <span className="mt-1 block font-sans text-[8px] font-medium tracking-[0.35em] text-accent">Travel Co.</span>
             </span>
           </Link>
-          <Button className="rounded-sm" onClick={() => setConsultOpen(true)}>Book a consult</Button>
+          <Button className="rounded-sm" onClick={() => setConsultOpen(true)}>Schedule a Consultation</Button>
         </div>
       </header>
 
@@ -95,8 +93,8 @@ export function OccasionPage({
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
               Book a free call and we'll talk through dates, budget, and what you want the trip to feel like. No forms disappearing into a queue. You hear back from me personally, usually within a day.
             </p>
-            <Button size="lg" className="mt-7 h-13 w-full rounded-sm" onClick={() => setConsultOpen(true)}>
-              {ctaLabel} <ArrowRight />
+            <Button size="lg" className="mt-7 h-auto min-h-13 w-full whitespace-normal rounded-sm px-5 py-3 text-xs font-semibold tracking-wide" onClick={() => setConsultOpen(true)}>
+              SCHEDULE YOUR COMPLIMENTARY CONSULTATION <ArrowRight />
             </Button>
             <p className="mt-4 text-center text-[11px] text-muted-foreground">Private, personal, and no spam, ever.</p>
           </div>

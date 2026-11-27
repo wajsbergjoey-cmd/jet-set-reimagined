@@ -39,6 +39,8 @@ export function HeroSlideshow({ onOpen }: { onOpen?: (index: number) => void }) 
           width={1600}
           height={1008}
           loading={i === 0 ? "eager" : "lazy"}
+          fetchPriority={i === 0 ? "high" : "auto"}
+          decoding="async"
           className={`absolute inset-0 size-full object-cover transition-opacity duration-[1500ms] ${i === index ? "hero-drift opacity-100" : "opacity-0"}`}
         />
       ))}

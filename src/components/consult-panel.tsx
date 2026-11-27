@@ -51,7 +51,7 @@ export function ConsultPanel({ open, onClose }: { open: boolean; onClose: () => 
       ref={panelRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Book your consult"
+      aria-label="Schedule your complimentary consultation"
       onKeyDown={handleKeyDown}
       className="fixed inset-0 z-50 sm:bg-primary/50"
     >
@@ -63,7 +63,7 @@ export function ConsultPanel({ open, onClose }: { open: boolean; onClose: () => 
       />
       <div className="absolute inset-0 flex flex-col bg-background shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[520px]">
         <div className="flex items-center justify-between gap-4 border-b border-border px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6">
-          <p className="font-serif text-lg">Book your consult</p>
+          <p className="font-serif text-lg">Schedule your consultation</p>
           <button
             ref={closeButtonRef}
             aria-label="Close booking panel"

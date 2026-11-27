@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Apply the boutique luxury consultation brief: new hero copy, specialties, advisor value, three-step process, About section, consistent consultation CTAs, and updated search metadata
+- [x] Verify desktop/mobile booking, navigation, existing tools, and page presentation
 - [x] Build responsive navigation and hero
 - [x] Add services and advisor-value sections
 - [x] Add destination gallery, reviews, FAQ, consultation, and footer

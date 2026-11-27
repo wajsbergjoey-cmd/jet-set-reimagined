@@ -189,7 +189,7 @@ function MoodBoard() {
                 </div>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Button size="lg" className="rounded-sm" disabled={status === "sending" || status === "sent"} onClick={submit}>{status === "sending" ? "Sending…" : status === "sent" ? <><Check /> Sent to Joey</> : "1. Email my board to Joey"}</Button>
-                  <Button size="lg" variant="outline" className="rounded-sm" onClick={() => setConsultOpen(true)}>2. Book my free consult <ArrowRight /></Button>
+                  <Button size="lg" variant="outline" className="h-auto min-h-11 whitespace-normal rounded-sm px-5 py-3 text-xs font-semibold tracking-wide" onClick={() => setConsultOpen(true)}>SCHEDULE YOUR COMPLIMENTARY CONSULTATION <ArrowRight /></Button>
                 </div>
                 {formError && <p role="alert" className="mt-3 text-sm text-destructive">{formError}</p>}
                 {status === "sent" && <p role="status" className="mt-3 text-sm text-accent">Thank you, {firstName}! Joey has your board and will be in touch soon.</p>}

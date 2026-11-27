@@ -44,7 +44,6 @@ function MilestoneTrips() {
       ]}
       closingTitle="What's the occasion?"
       closingCopy="One short call and I'll take it from there: destination ideas, vetted hotels, and a plan the whole group can say yes to. Planning and booking are totally free, start to finish."
-      ctaLabel="Plan the milestone"
     />
   );
 }

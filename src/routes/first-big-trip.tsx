@@ -44,7 +44,6 @@ function FirstBigTrip() {
       ]}
       closingTitle="Bring me your maybe-list."
       closingCopy="Even if it's just 'somewhere warm in March, around this budget', that's enough to start. I'll reply personally, usually within 24 hours, with ideas worth considering. Planning and booking are totally free, start to finish."
-      ctaLabel="Start my first trip"
     />
   );
 }

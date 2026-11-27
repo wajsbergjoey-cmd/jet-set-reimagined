@@ -44,7 +44,6 @@ function CouplesGetaways() {
       ]}
       closingTitle="Tell me what you're celebrating."
       closingCopy="A short call is all it takes. I'll listen, then come back with real options: hotels I've vetted, routes that make sense, and perks included. Planning and booking are totally free, start to finish."
-      ctaLabel="Plan our getaway"
     />
   );
 }
